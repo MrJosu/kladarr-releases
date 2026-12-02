@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Kladarr</Name>
+  <Repository>ghcr.io/mrjosu/kladarr:latest</Repository>
+  <Registry>https://github.com/users/MrJosu/packages/container/package/kladarr</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/MrJosu/kladarr-releases</Support>
+  <Project>https://github.com/MrJosu/kladarr-releases</Project>
+  <Overview>Kladarr следит за раздачами на Кинозале, RuTor и RuTracker, отдаёт новые серии торрент-клиенту, раскладывает готовое по библиотекам Plex и пишет в Telegram. Окно — в браузере, вход обязателен (имя, пароль и код с телефона). При первом запуске код первой настройки печатается в журнале контейнера (значок контейнера в Unraid → Logs).</Overview>
+  <Category>MediaApp:Video Downloaders:</Category>
+  <WebUI>http://[IP]:[PORT:8484]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/MrJosu/kladarr-releases/main/unraid/kladarr.png</Icon>
+  <ExtraParams></ExtraParams>
+  <PostArgs></PostArgs>
+  <DonateText></DonateText>
+  <DonateLink></DonateLink>
+  <Requires></Requires>
+  <Config Name="Окно (порт)" Target="8484" Default="8484" Mode="tcp" Description="Порт, на котором открывается окно Kladarr в браузере." Type="Port" Display="always" Required="true" Mask="false">8484</Config>
+  <Config Name="Данные программы" Target="/config" Default="/mnt/user/appdata/kladarr" Mode="rw" Description="Настройки, список раздач, пользователи и ключ шифрования. Хранить на накопителе, который переживает пересоздание контейнера." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/kladarr</Config>
+  <Config Name="Загрузки" Target="/downloads" Default="" Mode="rw" Description="Папка, куда торрент-клиент кладёт скачанное. В контейнере она должна называться так же, как её видит торрент-клиент, либо путь придётся пересчитать в настройках Kladarr." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Медиатека" Target="/media" Default="" Mode="rw" Description="Папка с библиотеками (сериалы, фильмы), куда Kladarr раскладывает готовое. Например, /mnt/user/media." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Доверенные прокси (KLADARR_TRUST_PROXY)" Target="KLADARR_TRUST_PROXY" Default="" Mode="" Description="Адреса или сети (через запятую) прокси перед Kladarr, например сеть контейнера cloudflared: только от них принимаются заголовки CF-Connecting-IP и X-Forwarded-For. Пусто — не доверять никому (адрес клиента всегда адрес соединения). Нужно только при доступе снаружи через прокси." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Папки для выбора (KLADARR_BROWSE)" Target="KLADARR_BROWSE" Default="" Mode="" Description="Через запятую: откуда окно разрешает выбирать папки («Обзор…»), например /media,/downloads. Пусто — существующие из /media, /downloads и других типовых. Ещё — папки, уже вписанные в настройки Kladarr (библиотеки, загрузки, корзина, «Разное»). Вне этих папок окно ничего не показывает." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Сброс входа главного (KLADARR_RESET_ADMIN)" Target="KLADARR_RESET_ADMIN" Default="" Mode="" Description="Только если забыли пароль, а телефон и запасные коды потеряны: впишите 1 и примените. При запуске в журнале появится код сброса, его вводят на странице входа. После сброса переменную очистить и применить ещё раз." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

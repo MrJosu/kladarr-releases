@@ -1,0 +1,22 @@
+# Kladarr в Docker Compose. Окно — http://<адрес сервера>:8484/
+# Первый запуск: код первой настройки — в журнале (docker compose logs kladarr).
+# Обновление: docker compose pull && docker compose up -d
+services:
+  kladarr:
+    image: ghcr.io/mrjosu/kladarr:latest
+    container_name: kladarr
+    restart: unless-stopped
+    # образ работает от 99:100 (nobody:users, как в Unraid); у папок слева должны быть права на запись для этого пользователя
+    user: "99:100"
+    ports:
+      - "8484:8484"
+    volumes:
+      - ./config:/config                  # настройки, раздачи, пользователи, ключ шифрования
+      - /mnt/user/downloads:/downloads    # куда качает торрент-клиент (путь для примера)
+      - /mnt/user/media:/media            # библиотеки: /media/Сериалы, /media/Фильмы (путь для примера)
+    environment:
+      TZ: Europe/Moscow
+      # Необязательные; раскомментируйте, если нужно:
+      # KLADARR_BROWSE: /media,/downloads     # откуда окно даёт выбирать папки
+      # KLADARR_TRUST_PROXY: 172.18.0.0/16    # сеть прокси (например, cloudflared) — ему верим в адресе клиента
+      # KLADARR_RESET_ADMIN: "1"              # сброс входа главного; после сброса убрать
