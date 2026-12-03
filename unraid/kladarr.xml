@@ -8,7 +8,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/MrJosu/kladarr-releases</Support>
   <Project>https://github.com/MrJosu/kladarr-releases</Project>
-  <Overview>Kladarr следит за раздачами на Кинозале, RuTor и RuTracker, отдаёт новые серии торрент-клиенту, раскладывает готовое по библиотекам Plex и пишет в Telegram. Окно — в браузере, вход обязателен (имя, пароль и код с телефона). При первом запуске код первой настройки печатается в журнале контейнера (значок контейнера в Unraid → Logs).</Overview>
+  <Overview>Kladarr следит за раздачами на Кинозале, RuTor и RuTracker, отдаёт новые серии торрент-клиенту, раскладывает готовое по библиотекам Plex и пишет в Telegram. Окно — в браузере, вход обязателен (имя, пароль и код с телефона). При первом запуске код первой настройки печатается в журнале контейнера (значок контейнера в Unraid → Logs). Сам Kladarr фильмы и сериалы не скачивает и не раздаёт — это делает ваш торрент-клиент, а раздачи указываете вы; пользуйтесь им только для того, на что у вас есть права.</Overview>
   <Category>MediaApp:Video Downloaders:</Category>
   <WebUI>http://[IP]:[PORT:8484]/</WebUI>
   <Icon>https://raw.githubusercontent.com/MrJosu/kladarr-releases/main/unraid/kladarr.png</Icon>

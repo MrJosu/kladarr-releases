@@ -4,7 +4,7 @@
 
 # Kladarr
 
-**Следит за раздачами сериалов и фильмов: сама докачивает новое и раскладывает в Plex, Emby и Jellyfin**
+**Следит за раздачами сериалов и фильмов: отдаёт новое вашему торрент-клиенту и раскладывает готовое в Plex, Emby и Jellyfin**
 
 <sub>Раньше программа называлась Plex Follow. Установленный Plex Follow обновится сам и станет Kladarr — настройки, раздачи и вход на трекеры сохранятся.</sub>
 
@@ -15,6 +15,8 @@
 ### [⬇ Скачать Kladarr-Setup.exe](https://github.com/MrJosu/kladarr-releases/releases/latest/download/Kladarr-Setup.exe)
 
 Есть сервер? Kladarr ставится и в Docker — [Unraid и Docker Compose](#kladarr-в-docker)
+
+<sub>Kladarr сам ничего не скачивает и не раздаёт — это делает ваш торрент-клиент. Фильмы на скриншотах выдуманы. [Правовая оговорка](#правовая-оговорка)</sub>
 
 </div>
 
@@ -134,14 +136,14 @@ Plex, Emby и Jellyfin обновляют сериал, а вам приходи
 <table>
 <tr>
 <td width="50%"><img src="screenshots/tracks-choose.png" alt="Окно фильма: у английской дорожки снята галка — строка подсвечена и зачёркнута, под дорожками кнопки «Применить» и «Отмена»"></td>
-<td width="50%"><img src="screenshots/tracks-progress.png" alt="Окно фильма после «Применить»: галки заблокированы, строка хода «убираю лишние дорожки · 0.9 из 2.3 ГБ»"></td>
+<td width="50%"><img src="screenshots/tracks-progress.png" alt="Окно фильма после «Применить»: галки заблокированы, строка хода «убираю лишние дорожки · 1.5 из 2.3 ГБ»"></td>
 </tr>
 <tr>
 <td align="center"><sub>Сняли галку — видно, что уйдёт; файл меняется только после «Применить»</sub></td>
 <td align="center"><sub>Файл пересобирается — ход прямо в окне</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="screenshots/tracks-done.png" alt="Окно фильма: итог «убрал дорожки … звук — 1, файл меньше на 342 МБ», убранные дорожки и строки описания зачёркнуты"></td>
+<td width="50%"><img src="screenshots/tracks-done.png" alt="Окно фильма: итог «убрал дорожки … (английский): звук — 1, файл меньше на 683 МБ», убранные дорожки и строки описания зачёркнуты"></td>
 <td width="50%"><img src="screenshots/tracks-settings.png" alt="Настройки → Библиотека: «Убирать дорожки на языках» (отмечен украинский) и «Убирать озвучки студий» со студиями из библиотеки"></td>
 </tr>
 <tr>
@@ -351,10 +353,59 @@ Cloudflare Access). Контейнер прокси должен видеть Kl
 Теперь всё, что она умеет, есть здесь, а её настройки и журнал операций Kladarr забирает сам при первом запуске.
 Plex Renamer остаётся доступным — если нужен только разбор папок, без слежки.
 
+## Правовая оговорка
+
+Kladarr — программа для домашней медиатеки. Что она делает и чего не делает:
+
+- **Сама не скачивает и не раздаёт фильмы и сериалы.** Скачивает и раздаёт ваш торрент-клиент — тот, что вы выбрали
+  и настроили сами. Kladarr передаёт ему раздачи, которые указали вы: ссылкой на страницу раздачи, magnet-ссылкой
+  или файлом .torrent, либо выбрали в поиске. С трекера программа берёт только страницу раздачи и торрент-файл —
+  с вашей учётной записью, если трекер её требует.
+- **Не содержит ни фильмов, ни ссылок на них.** В программе, в образе Docker и в этом репозитории нет фильмов,
+  сериалов, торрент-файлов и ссылок на раздачи. Своего каталога у программы нет: поиск по названию и «Хочу посмотреть»
+  передают запрос поиску самих трекеров и показывают их ответ, а что из найденного взять, всегда решаете вы.
+- **Работает с вашими файлами.** Переименовывает и раскладывает уже скачанное по папкам вашей библиотеки, убирает
+  лишние дорожки из файлов в библиотеке и просит Plex, Emby и Jellyfin обновить папку.
+
+Что скачивать, раздавать и хранить, решаете вы — и отвечаете за это тоже вы. Пользуйтесь программой только для того,
+на что у вас есть права (свои записи, фильмы под свободной лицензией, разрешение правообладателя), и соблюдайте законы
+своей страны и правила трекеров.
+
+Kladarr не связан ни с одним трекером, ни с Plex, Emby, Jellyfin, Кинопоиском, IMDb, TheTVDB, TVMaze, Telegram и не
+одобрен ими. Их названия и товарные знаки принадлежат владельцам и упоминаются только затем, чтобы сказать, с чем
+программа умеет работать.
+
+Фильмы, сериалы, постеры, люди, раздачи и номера на скриншотах выдуманы, совпадения случайны.
+
+Программа сделана для себя и выложена как есть, без каких-либо гарантий.
+
+Правообладателям: если вы считаете, что что-то в этом репозитории нарушает ваши права, напишите в
+[Issues](https://github.com/MrJosu/kladarr-releases/issues) — разберёмся и уберём.
+
+<details>
+<summary>Legal notice (English)</summary>
+
+Kladarr is a home media library manager. It does not download or share movies or TV shows by itself: downloading and
+seeding are done by the user's own BitTorrent client, which the user chooses and configures. Kladarr only passes to that
+client the releases the user has chosen (a release page link, a magnet link, a .torrent file or a search result), and
+renames and files the downloaded files into the user's library folders. Kladarr, its Docker image and this repository
+contain no movies, TV shows, .torrent files or links to them. Kladarr has no catalog of its own: its title search passes
+the query to the trackers' own search and shows what they return; the user decides what to take.
+
+Users are solely responsible for what they download, share and store, and must use Kladarr only for content they have
+the rights to, in compliance with the laws of their country and the rules of the trackers they use.
+
+Kladarr is not affiliated with or endorsed by any tracker, Plex, Emby, Jellyfin, Kinopoisk, IMDb, TheTVDB, TVMaze or
+Telegram. Their names and trademarks belong to their respective owners and are used only to describe compatibility.
+Titles, posters, people, releases and IDs shown in the screenshots are fictional.
+
+The software is provided "as is", without warranty of any kind. Rights holders: if you believe something in this
+repository infringes your rights, please open an [issue](https://github.com/MrJosu/kladarr-releases/issues).
+
+</details>
+
 ## Про этот репозиторий
 
 Здесь лежат только готовые установщики и файл `latest.json`, по которому программа узнаёт о новой версии.
 Исходный код — в закрытом репозитории. Список изменений каждой версии — на странице
 [релизов](https://github.com/MrJosu/kladarr-releases/releases).
-
-Программа сделана для себя и выложена как есть, без гарантий.
